@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retirement Planning Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Loading"><div class="loader-box"><div class="ring"><i></i><i></i><i></i></div><div class="coins"><b></b><b></b><b></b><b></b></div><p>Planning your future<span class="dots"><em>.</em><em>.</em><em>.</em></span></p><div class="bar"><div></div></div></div></div>
+  <div id="scene3d" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <nav class="tabs"><a href="index.html" class="active">Retirement</a><a href="wealth.html">Wealth</a></nav>
+  <main class="card">
+    <h1>Retirement Planning Calculator</h1>
+    <form id="form" novalidate>
+      <label>Current Age *
+        <input name="currentAge" type="number" step="any" placeholder="Ex: 24" required>
+      </label>
+      <label>Retirement Age *
+        <input name="retirementAge" type="number" step="any" placeholder="Ex: 55" required>
+      </label>
+      <label>Life Expectancy *
+        <input name="lifeExpectancy" type="number" step="any" placeholder="Ex: 65" required>
+      </label>
+      <label>Expected rate of return (P.A) % *
+        <input name="returnRate" type="number" step="any" placeholder="Ex: 12" required>
+      </label>
+      <label>Current Annual Expense *
+        <input name="annualExpense" type="number" step="any" placeholder="Ex: 100000" required>
+      </label>
+      <label>Expected inflation (P.A) % <small>(optional, default 6)</small>
+        <input name="inflation" type="number" step="any" placeholder="Ex: 6">
+      </label>
+      <button type="submit" id="calcBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Calculate</span></button>
+    </form>
+    <p id="error" class="error" hidden></p>
+    <section id="result" hidden>
+      <div class="highlight">
+        <span>Retirement corpus required</span>
+        <strong id="corpus"></strong>
+      </div>
+      <dl>
+        <dt>Years until retirement</dt><dd id="yrs"></dd>
+        <dt>Years in retirement</dt><dd id="ret"></dd>
+        <dt>Annual expense at retirement</dt><dd id="exp"></dd>
+        <dt>Monthly investment needed</dt><dd id="sip"></dd>
+      </dl>
+      <h2>Calculation summary</h2>
+      <div id="steps"></div>
+      <h2>Year-by-year check</h2>
+      <p class="note">Starting from the corpus, each year's expense is withdrawn at the start of the year and the rest grows at the expected return. The balance ends near zero at life expectancy.</p>
+      <div class="table-wrap">
+        <table id="schedule">
+          <thead><tr><th>Age</th><th>Opening balance</th><th>Expense withdrawn</th><th>Growth</th><th>Closing balance</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Assumes expenses rise with inflation, withdrawals at the start of each year, and the corpus earns the expected return. Estimate only, not financial advice.</p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

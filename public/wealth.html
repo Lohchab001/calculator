@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wealth Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Loading"><div class="loader-box"><div class="ring"><i></i><i></i><i></i></div><div class="coins"><b></b><b></b><b></b><b></b></div><p>Growing your wealth<span class="dots"><em>.</em><em>.</em><em>.</em></span></p><div class="bar"><div></div></div></div></div>
+  <div id="scene3d" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <nav class="tabs"><a href="index.html">Retirement</a><a href="wealth.html" class="active">Wealth</a></nav>
+  <main class="card">
+    <h1>Wealth Calculator</h1>
+    <form id="form" novalidate>
+      <label>One-time (lump sum) investment <small>(optional)</small>
+        <input name="lumpSum" type="number" step="any" min="0" placeholder="Ex: 100000">
+      </label>
+      <label>Monthly investment (SIP) <small>(optional)</small>
+        <input name="monthlyInvestment" type="number" step="any" min="0" placeholder="Ex: 10000">
+      </label>
+      <label>Yearly step-up in monthly investment % <small>(optional, default 0)</small>
+        <input name="stepUp" type="number" step="any" min="0" placeholder="Ex: 10">
+      </label>
+      <label>Expected rate of return (P.A) % *
+        <input name="returnRate" type="number" step="any" placeholder="Ex: 12" required>
+      </label>
+      <label>Investment period (years) *
+        <input name="years" type="number" step="any" placeholder="Ex: 20" required>
+      </label>
+      <label>Current annual income <small>(optional)</small>
+        <input name="annualIncome" type="number" step="any" min="0" placeholder="Ex: 1200000">
+      </label>
+      <p class="note">Enter a one-time investment, a monthly investment, or both.</p>
+      <button type="submit" id="calcBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Calculate</span></button>
+    </form>
+    <p id="error" class="error" hidden></p>
+    <section id="result" hidden>
+      <div class="highlight">
+        <span>Estimated wealth at the end</span>
+        <strong id="fv"></strong>
+      </div>
+      <dl>
+        <dt>Total amount invested</dt><dd id="invested"></dd>
+        <dt>Returns earned</dt><dd id="returns"></dd>
+        <dt>Total return %</dt><dd id="returnPct"></dd>
+        <dt>Wealth multiple</dt><dd id="multiple"></dd>
+        <dt class="income-row" hidden>First-year investment as % of income</dt><dd id="share" class="income-row" hidden></dd>
+      </dl>
+      <h2>Calculation summary</h2>
+      <div id="steps"></div>
+      <h2>Year-by-year growth</h2>
+      <p class="note">Each month's investment is added at the start of the month and the whole balance earns the expected return. The monthly amount rises by the step-up every year.</p>
+      <div class="table-wrap">
+        <table id="schedule">
+          <thead><tr><th>Year</th><th>Monthly investment</th><th>Invested this year</th><th>Total invested</th><th>Growth</th><th>Closing value</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Assumes a steady return every year with monthly compounding. Actual market returns vary. Estimate only, not financial advice.</p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="wealth-app.js"></script>
+</body>
+</html>
