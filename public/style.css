@@ -76,6 +76,27 @@ button.loading::after { content: ''; position: absolute; inset: 0; background: l
 #loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e1b4b, #1d4ed8, #0f766e); background-size: 300% 300%; animation: bgShift 6s ease infinite; transition: opacity .6s ease, transform .6s ease, visibility .6s; }
 #loader.done { opacity: 0; visibility: hidden; transform: scale(1.08); }
 .loader-box { text-align: center; color: #fff; }
+.loader-box .brand-logo { margin-bottom: 20px; padding: 8px 14px; border-radius: 14px; background: rgba(255, 255, 255, .94); box-shadow: 0 8px 24px rgba(15, 23, 42, .22); }
+.loader-box .brand-logo svg path { stroke-dasharray: 28; stroke-dashoffset: 28; animation: loaderPathFlow 1.8s ease-in-out infinite; }
+.loader-box .brand-logo svg path:nth-of-type(2) { animation-delay: .18s; }
+.loader-box .brand-logo svg path:nth-of-type(3) { animation-delay: .36s; }
+.loader-box .brand-logo svg path:nth-of-type(4) { animation-delay: .54s; }
+.loader-box .brand-logo svg circle { transform-box: fill-box; transform-origin: center; animation: loaderNodePulse 1.5s ease-in-out infinite; }
+.loader-box .brand-logo svg circle:nth-of-type(2) { animation-delay: .18s; }
+.loader-box .brand-logo svg circle:nth-of-type(3) { animation-delay: .36s; }
+.loader-box .brand-logo svg circle:nth-of-type(4) { animation: loaderResultPulse .9s ease-in-out infinite; }
+@keyframes loaderPathFlow {
+  0%, 10% { stroke-dashoffset: 28; opacity: .4; }
+  65%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes loaderNodePulse {
+  0%, 100% { transform: scale(.8); opacity: .65; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@keyframes loaderResultPulse {
+  0%, 100% { transform: scale(.78); opacity: .6; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
 .loader-box p { margin: 26px 0 16px; font-size: 1.1rem; letter-spacing: .04em; font-weight: 600; }
 .dots em { font-style: normal; animation: blink 1.2s infinite; }
 .dots em:nth-child(2) { animation-delay: .2s; }
