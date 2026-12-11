@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goal &amp; Milestone Calculators</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Loading"><div class="loader-box"><div class="ring"><i></i><i></i><i></i></div><div class="coins"><b></b><b></b><b></b><b></b></div><p>Planning your milestones<span class="dots"><em>.</em><em>.</em><em>.</em></span></p><div class="bar"><div></div></div></div></div>
+  <div id="scene3d" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <nav class="tabs"><a href="index.html">Retirement</a><a href="wealth.html">Wealth</a><a href="goals.html" class="active">Goal &amp; Milestone</a><a href="debt.html">Debt &amp; Borrowing</a></nav>
+  <main class="card goals-card">
+    <h1>Goal &amp; Milestone Calculators</h1>
+    <div class="goal-tabs" role="tablist" aria-label="Goal calculators">
+      <button type="button" class="goal-tab active" data-mode="corpus" role="tab">Target Corpus</button>
+      <button type="button" class="goal-tab" data-mode="education" role="tab">Education Fund</button>
+      <button type="button" class="goal-tab" data-mode="purchase" role="tab">Major Purchase</button>
+    </div>
+
+    <form id="form" novalidate>
+      <input type="hidden" name="mode" id="mode" value="corpus">
+      <section class="goal-panel active" data-panel="corpus">
+        <label>Goal name <small>(optional)</small><input name="goalName" type="text" placeholder="Ex: Dream home"></label>
+        <div class="input-range"><label>Target amount in today's value (₹) *<input name="goalAmountToday" type="number" min="0" step="10000" value="5000000" required></label><input type="range" min="100000" max="100000000" step="100000" value="5000000" data-sync="goalAmountToday"></div>
+        <div class="input-range"><label>Current savings (₹)<input name="currentSavings" type="number" min="0" step="10000" value="500000"></label><input type="range" min="0" max="50000000" step="100000" value="500000" data-sync="currentSavings"></div>
+        <div class="input-range"><label>Time horizon (years) *<input name="years" type="number" min="0" max="100" step="1" value="15" required></label><input type="range" min="0" max="50" step="1" value="15" data-sync="years"></div>
+        <div class="input-range"><label>Expected annual return (%) *<input name="returnRate" type="number" min="0" max="50" step="0.1" value="12" required></label><input type="range" min="0" max="30" step="0.1" value="12" data-sync="returnRate"></div>
+        <div class="input-range"><label>Expected inflation (%)<input name="inflation" type="number" min="0" max="50" step="0.1" value="6"></label><input type="range" min="0" max="20" step="0.1" value="6" data-sync="inflation"></div>
+        <div class="input-range"><label>Annual step-up (%)<input name="stepUp" type="number" min="0" max="100" step="0.5" value="5"></label><input type="range" min="0" max="30" step="0.5" value="5" data-sync="stepUp"></div>
+      </section>
+
+      <section class="goal-panel" data-panel="education">
+        <div class="input-range"><label>Child's current age *<input name="currentAge" type="number" min="0" max="30" value="8" required></label><input type="range" min="0" max="30" step="1" value="8" data-sync="currentAge"></div>
+        <div class="input-range"><label>College start age *<input name="startAge" type="number" min="1" max="30" value="18" required></label><input type="range" min="1" max="30" step="1" value="18" data-sync="startAge"></div>
+        <div class="input-range"><label>Course duration (years)<input name="duration" type="number" min="1" max="10" value="4"></label><input type="range" min="1" max="10" step="1" value="4" data-sync="duration"></div>
+        <div class="input-range"><label>Annual tuition &amp; living cost today (₹) *<input name="annualCostToday" type="number" min="0" step="10000" value="500000" required></label><input type="range" min="10000" max="10000000" step="10000" value="500000" data-sync="annualCostToday"></div>
+        <div class="input-range"><label>Existing education fund (₹)<input name="existingFund" type="number" min="0" step="10000" value="200000"></label><input type="range" min="0" max="10000000" step="10000" value="200000" data-sync="existingFund"></div>
+        <div class="input-range"><label>Education inflation (%)<input name="educationInflation" type="number" min="0" max="50" step="0.1" value="7"></label><input type="range" min="0" max="20" step="0.1" value="7" data-sync="educationInflation"></div>
+        <div class="input-range"><label>Return before college (%) *<input name="returnBeforeCollege" type="number" min="0" max="50" step="0.1" value="12" required></label><input type="range" min="0" max="30" step="0.1" value="12" data-sync="returnBeforeCollege"></div>
+        <div class="input-range"><label>Return during college (%)<input name="returnDuringCollege" type="number" min="0" max="50" step="0.1" value="8"></label><input type="range" min="0" max="20" step="0.1" value="8" data-sync="returnDuringCollege"></div>
+        <div class="input-range"><label>Annual step-up (%)<input name="stepUp" type="number" min="0" max="100" step="0.5" value="5"></label><input type="range" min="0" max="30" step="0.5" value="5" data-sync="stepUp"></div>
+      </section>
+
+      <section class="goal-panel" data-panel="purchase">
+        <div class="input-range"><label>Target property/purchase price today (₹) *<input name="purchasePriceToday" type="number" min="0" step="100000" value="10000000" required></label><input type="range" min="100000" max="100000000" step="100000" value="10000000" data-sync="purchasePriceToday"></div>
+        <div class="input-range"><label>Down-payment (%)<input name="downPaymentPct" type="number" min="0" max="100" step="0.5" value="20"></label><input type="range" min="0" max="100" step="0.5" value="20" data-sync="downPaymentPct"></div>
+        <div class="input-range"><label>Upfront / closing / furnishing costs (%)<input name="upfrontCostPct" type="number" min="0" max="100" step="0.5" value="5"></label><input type="range" min="0" max="30" step="0.5" value="5" data-sync="upfrontCostPct"></div>
+        <div class="input-range"><label>Years to purchase *<input name="years" type="number" min="0" max="100" step="1" value="8" required></label><input type="range" min="0" max="40" step="1" value="8" data-sync="years"></div>
+        <div class="input-range"><label>Current down-payment savings (₹)<input name="currentSavings" type="number" min="0" step="10000" value="1000000"></label><input type="range" min="0" max="30000000" step="100000" value="1000000" data-sync="currentSavings"></div>
+        <div class="input-range"><label>Expected return (%) *<input name="returnRate" type="number" min="0" max="50" step="0.1" value="10" required></label><input type="range" min="0" max="30" step="0.1" value="10" data-sync="returnRate"></div>
+        <div class="input-range"><label>Property / asset inflation (%)<input name="assetInflation" type="number" min="0" max="50" step="0.1" value="5"></label><input type="range" min="0" max="20" step="0.1" value="5" data-sync="assetInflation"></div>
+        <div class="input-range"><label>Annual step-up (%)<input name="stepUp" type="number" min="0" max="100" step="0.5" value="5"></label><input type="range" min="0" max="30" step="0.5" value="5" data-sync="stepUp"></div>
+        <div class="input-range"><label>Loan interest rate (%) <small>(optional)</small><input name="loanInterestRate" type="number" min="0" max="50" step="0.1" value="8.5"></label><input type="range" min="0" max="20" step="0.1" value="8.5" data-sync="loanInterestRate"></div>
+        <div class="input-range"><label>Loan tenure (years) <small>(optional)</small><input name="loanTenureYears" type="number" min="1" max="50" step="1" value="20"></label><input type="range" min="1" max="40" step="1" value="20" data-sync="loanTenureYears"></div>
+      </section>
+
+      <button type="submit" id="calcBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Calculate</span></button>
+    </form>
+    <p id="error" class="error" hidden></p>
+    <section id="result" hidden>
+      <div class="highlight"><span id="highlightLabel">Target corpus</span><strong id="highlightValue"></strong></div>
+      <div id="goalAlert" class="goal-alert" hidden></div>
+      <dl class="kpi-grid" id="kpis"></dl>
+      <h2>Target progress</h2>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="progress-label"><span id="progressExisting"></span><span id="progressTarget"></span></div>
+      <h2>Principal vs. estimated gains</h2>
+      <div class="breakdown-bar"><div id="principalBar" class="principal"></div><div id="gainsBar" class="gains"></div></div>
+      <div class="legend"><span><i class="principal-dot"></i> Principal <strong id="principalValue"></strong></span><span><i class="gains-dot"></i> Gains <strong id="gainsValue"></strong></span></div>
+      <h2>Calculation summary</h2><div id="steps"></div>
+      <h2>Year-by-Year Breakdown</h2>
+      <div class="table-wrap"><table id="schedule"><thead><tr id="scheduleHead"></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="methodNote"></p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="goals-app.js"></script>
+</body>
+</html>

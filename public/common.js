@@ -1,5 +1,5 @@
 // Shared helpers and page effects used by every calculator page.
-const money = n => Math.round(n).toLocaleString('en-IN');
+const money = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(n));
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

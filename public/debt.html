@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debt &amp; Borrowing Calculators</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Loading"><div class="loader-box"><div class="ring"><i></i><i></i><i></i></div><div class="coins"><b></b><b></b><b></b><b></b></div><p>Planning your debt payoff<span class="dots"><em>.</em><em>.</em><em>.</em></span></p><div class="bar"><div></div></div></div></div>
+  <div id="scene3d" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <nav class="tabs"><a href="index.html">Retirement</a><a href="wealth.html">Wealth</a><a href="goals.html">Goal &amp; Milestone</a><a href="debt.html" class="active">Debt &amp; Borrowing</a></nav>
+  <main class="card debt-card">
+    <h1>Debt &amp; Borrowing Calculators</h1>
+    <div class="goal-tabs debt-tabs" role="tablist" aria-label="Debt calculators">
+      <button type="button" class="goal-tab active" data-debt-mode="loan" role="tab" aria-selected="true">Loan / EMI</button>
+      <button type="button" class="goal-tab" data-debt-mode="payoff" role="tab" aria-selected="false">Debt Payoff Strategy</button>
+    </div>
+
+    <section class="debt-panel active" data-debt-panel="loan">
+      <form id="loanForm" novalidate>
+        <div class="input-range"><label>Loan amount / principal (₹) *<input name="principal" type="number" min="1" step="10000" value="2500000" required></label><input type="range" min="10000" max="10000000" step="10000" value="2500000" data-loan-sync="principal"></div>
+        <div class="input-range"><label>Annual interest rate (%) *<input name="annualRate" type="number" min="0" max="100" step="0.1" value="8.5" required></label><input type="range" min="0" max="30" step="0.1" value="8.5" data-loan-sync="annualRate"></div>
+        <div class="tenure-row">
+          <label>Loan tenure *<input name="tenure" type="number" min="1" step="1" value="20" required></label>
+          <label>Tenure unit<select name="tenureUnit"><option value="years">Years</option><option value="months">Months</option></select></label>
+        </div>
+        <div class="input-range"><label>Extra monthly prepayment (₹)<input name="extraMonthly" type="number" min="0" step="1000" value="0"></label><input type="range" min="0" max="100000" step="1000" value="0" data-loan-sync="extraMonthly"></div>
+        <div class="prepayment-grid">
+          <label>One-time lump-sum month <small>(optional)</small><input name="lumpSumMonth" type="number" min="1" step="1" placeholder="Ex: 24"></label>
+          <label>Lump-sum amount (₹) <small>(optional)</small><input name="lumpSumAmount" type="number" min="0" step="1000" value="0"></label>
+        </div>
+        <button type="submit" class="submit-button" id="loanBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Calculate EMI</span></button>
+      </form>
+      <p class="error" id="loanError" hidden></p>
+      <section id="loanResult" hidden>
+        <div class="highlight"><span>Monthly EMI</span><strong id="loanEmi"></strong></div>
+        <div class="result-grid">
+          <div class="metric-card"><span>Total interest payable</span><strong id="loanInterest"></strong></div>
+          <div class="metric-card"><span>Total payment</span><strong id="loanTotal"></strong></div>
+          <div class="metric-card"><span>Interest saved</span><strong id="loanSaved"></strong></div>
+          <div class="metric-card"><span>Time shaved off</span><strong id="loanTimeSaved"></strong></div>
+        </div>
+        <h2>Principal vs. interest</h2>
+        <div class="breakdown-bar"><div id="loanPrincipalBar" class="principal"></div><div id="loanInterestBar" class="gains"></div></div>
+        <div class="legend"><span><i class="principal-dot"></i> Principal <strong id="loanPrincipalPart"></strong></span><span><i class="gains-dot"></i> Interest <strong id="loanInterestPart"></strong></span></div>
+        <h2>Amortization schedule</h2>
+        <div class="schedule-controls">
+          <div class="view-toggle" role="group" aria-label="Schedule period"><button type="button" class="view-button active" data-schedule="monthly">Monthly</button><button type="button" class="view-button" data-schedule="yearly">Yearly</button></div>
+          <button type="button" id="loanCsv" class="export-button">Download CSV</button>
+        </div>
+        <div class="table-wrap"><table id="loanSchedule"><thead><tr></tr></thead><tbody></tbody></table></div>
+        <p class="note">Assumes a fixed interest rate, monthly compounding, and end-of-month payments. Extra repayments are applied after the scheduled EMI. Estimate only, not financial advice.</p>
+      </section>
+    </section>
+
+    <section class="debt-panel" data-debt-panel="payoff">
+      <h2 class="panel-heading">Your debts</h2>
+      <p class="note">Sample debts are included to help you try both payoff strategies. Edit or remove them to match your situation.</p>
+      <div id="debtRows"></div>
+      <button type="button" id="addDebt" class="add-debt-button">+ Add Debt</button>
+      <div class="input-range debt-budget"><label>Extra monthly debt budget (₹)<input id="extraDebtBudget" type="number" min="0" step="1000" value="10000"></label><input id="extraDebtSlider" type="range" min="0" max="100000" step="1000" value="10000"></div>
+      <button type="button" class="submit-button" id="payoffBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Compare Payoff Strategies</span></button>
+      <p class="error" id="payoffError" hidden></p>
+      <section id="payoffResult" hidden>
+        <div class="recommendation"><span>Recommended strategy</span><strong id="recommendedName"></strong><p id="recommendationDetail"></p></div>
+        <div class="comparison-grid" id="comparisonCards"></div>
+        <p class="warning-note" id="debtWarnings" hidden></p>
+        <h2>Payoff order timeline</h2>
+        <div class="order-grid"><div><h3>Snowball</h3><div id="snowballOrder"></div></div><div><h3>Avalanche</h3><div id="avalancheOrder"></div></div></div>
+        <h2>Remaining debt over time</h2>
+        <div class="chart-wrap"><svg id="payoffChart" viewBox="0 0 900 280" role="img" aria-label="Remaining debt over time for snowball, avalanche, and minimum payments"></svg></div>
+        <div class="chart-legend"><span><i class="snowball-dot"></i> Snowball</span><span><i class="avalanche-dot"></i> Avalanche</span><span><i class="baseline-dot"></i> Minimum only</span></div>
+        <h2>Monthly payoff schedule</h2>
+        <div class="schedule-controls"><span class="note">Balances shown after each month's payments.</span><button type="button" id="payoffCsv" class="export-button">Download CSV</button></div>
+        <div class="table-wrap"><table id="payoffSchedule"><thead><tr></tr></thead><tbody></tbody></table></div>
+        <p class="note">Interest accrues monthly before payments. Minimum-only pays each debt's minimum without reallocating cleared payments; Snowball and Avalanche roll freed-up minimums and the extra budget to the priority debt. Simulations cap at 600 months. Estimates are not financial advice.</p>
+      </section>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="debt-app.js"></script>
+</body>
+</html>
