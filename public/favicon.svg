@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
+  <defs>
+    <linearGradient id="simplifyHubGrad" x1="3" y1="3" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="38" height="38" rx="11" fill="url(#simplifyHubGrad)"/>
+  <circle cx="11" cy="13" r="2.2" fill="#93C5FD"/>
+  <circle cx="11" cy="21" r="2.2" fill="#99F6E4"/>
+  <circle cx="11" cy="29" r="2.2" fill="#E2E8F0"/>
+  <path d="M13.2 13C17.5 13 18.5 21 23 21" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <path d="M13.2 21H23" stroke="#99F6E4" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M13.2 29C17.5 29 18.5 21 23 21" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <path d="M23 21C26.5 21 27.8 16.5 31.5 16.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="16.5" r="2.6" fill="#FDE047"/>
+</svg>
