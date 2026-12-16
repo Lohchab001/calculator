@@ -260,13 +260,25 @@ details.step, details.step > * { opacity: 1; }
   .kpi-grid dt { border-radius: 8px 8px 0 0; }
   .kpi-grid dd { border-radius: 0 0 8px 8px; }
   .progress-label { flex-direction: column; }
-  .dashboard-header { margin: 24px auto 20px; }
-  .dashboard-card { padding: 20px 18px 30px; }
-  .dashboard-intro { padding-bottom: 30px; }
-  .dashboard-intro h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
-  .calculator-grid { grid-template-columns: 1fr; }
-  .calculator-option, .calculator-option:nth-child(2), .calculator-option:nth-child(3), .calculator-option:nth-child(4), .calculator-option:nth-child(5), .calculator-option:last-child { grid-column: auto; width: auto; min-height: 210px; transform: none; }
-  .calculator-option:hover, .calculator-option:focus-visible { transform: translateY(-4px); }
+  .dashboard-header { margin: 4px auto 8px; }
+  .dashboard-card { padding: 4px 12px 12px; }
+  .dashboard-intro { padding-bottom: 10px; }
+  .dashboard-intro h1 { margin: 4px 0 6px; font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1; }
+  .dashboard-intro > p:not(.dashboard-kicker) { font-size: .82rem; line-height: 1.25; }
+  .calculator-grid { grid-template-columns: 1fr; gap: 8px; }
+  .calculator-option, .calculator-option:nth-child(2), .calculator-option:nth-child(3), .calculator-option:nth-child(4), .calculator-option:nth-child(5) { display: grid; grid-column: auto; grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; align-items: center; gap: 3px 10px; min-width: 0; min-height: 96px; padding: 9px 11px; border-color: rgba(var(--accent), .34); background: linear-gradient(112deg, rgba(var(--accent), .22), rgba(21, 31, 57, .96) 68%); box-shadow: 0 12px 25px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .1); transform: perspective(900px) rotateX(1deg); }
+  .calculator-option:last-child { grid-column: auto; width: auto; justify-self: stretch; }
+  .calculator-option::before { top: -100px; right: -80px; opacity: .55; }
+  .calculator-option::after { right: -45px; bottom: -96px; opacity: .8; }
+  .option-top { display: contents; }
+  .option-number { grid-column: 2; grid-row: 1; align-self: end; justify-self: start; padding: 3px 7px; font-size: .62rem; }
+  .option-visual { grid-column: 1; grid-row: 1 / span 3; align-self: center; justify-self: center; width: 44px; height: 44px; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 20px rgba(var(--accent), .15); transform: perspective(300px) rotateY(-8deg) rotateX(5deg); }
+  .option-visual svg { width: 28px; height: 28px; }
+  .calculator-option h2 { grid-column: 2; grid-row: 2; align-self: start; min-height: 0; margin: 1px 0 0; font-size: clamp(.95rem, 4.2vw, 1.08rem); line-height: 1.12; transform: translateZ(14px); }
+  .calculator-option p { grid-column: 2; grid-row: 3; align-self: start; display: -webkit-box; overflow: hidden; margin: 1px 0 0; font-size: .7rem; line-height: 1.2; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+  .option-action { grid-column: 3; grid-row: 1 / span 3; align-self: center; justify-self: end; display: flex; width: auto; height: auto; margin: 0; padding: 6px 8px; place-items: center; border: 1px solid rgba(var(--accent), .32); border-radius: 999px; background: rgba(var(--accent), .12); font-size: .64rem; white-space: nowrap; transform: translateZ(14px); }
+  .option-action span { margin-left: 3px; font-size: .95rem; }
+  .calculator-option:hover, .calculator-option:focus-visible { transform: translateY(-3px); }
 }
 
 /* ---------- Debt and borrowing calculators ---------- */
