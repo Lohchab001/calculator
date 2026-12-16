@@ -1,3 +1,5 @@
+﻿require('dotenv').config();
+const aiRoutes = require('./routes/aiRoutes');
 const express = require('express');
 const path = require('path');
 const { calculate, validate } = require('./calc');
@@ -47,4 +49,8 @@ app.post('/api/gratuity', (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
+app.use('/api/ai', aiRoutes);
+
 app.listen(port, () => console.log(`Retirement calculator running at http://localhost:${port}`));
+
+

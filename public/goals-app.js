@@ -1,5 +1,6 @@
 const currency = n => '₹' + money(n);
 let currentMode = 'corpus';
+let goalAiContent = '';
 
 const tabs = [...document.querySelectorAll('.goal-tab')];
 const panels = [...document.querySelectorAll('.goal-panel')];
@@ -84,6 +85,56 @@ function setKpis(items) {
 }
 
 function renderGoal(out) {
+  const form = $('form');
+  const value = name => Number(form.elements.namedItem(name).value || 0);
+  resetAiAssist($('aiOutput'), $('aiInsight'));
+  if (out.mode === 'corpus') {
+    goalAiContent = [
+      'Calculator: Target corpus',
+      `Goal amount in today's value: INR ${money(value('goalAmountToday'))}`,
+      `Time horizon: ${value('years')} years`,
+      `Expected annual return: ${value('returnRate')}%`,
+      `Expected inflation: ${value('inflation')}%`,
+      `Annual investment step-up: ${value('stepUp')}%`,
+      `Inflation-adjusted target: INR ${money(out.futureTarget)}`,
+      `Projected existing savings: INR ${money(out.projectedExistingSavings)}`,
+      `Required monthly investment: INR ${money(out.requiredMonthly)}`,
+      `Total principal invested: INR ${money(out.totalPrincipalInvested)}`,
+      `Estimated gains: INR ${money(out.totalEstimatedGains)}`,
+    ].join('\n');
+  } else if (out.mode === 'education') {
+    goalAiContent = [
+      'Calculator: Education fund',
+      `Years until college: ${out.startYears}`,
+      `Course duration: ${out.annualCosts.length} years`,
+      `Annual course cost today: INR ${money(value('annualCostToday'))}`,
+      `Education inflation: ${value('educationInflation')}%`,
+      `Expected return before college: ${value('returnBeforeCollege')}%`,
+      `Expected return during college: ${value('returnDuringCollege')}%`,
+      `Annual savings step-up: ${value('stepUp')}%`,
+      `Required college corpus: INR ${money(out.requiredCorpus)}`,
+      `Projected existing fund: INR ${money(out.projectedExistingSavings)}`,
+      `Required monthly savings: INR ${money(out.requiredMonthly)}`,
+      `Total principal invested: INR ${money(out.totalPrincipalInvested || 0)}`,
+    ].join('\n');
+  } else if (out.mode === 'purchase') {
+    goalAiContent = [
+      'Calculator: Major purchase',
+      `Purchase price today: INR ${money(value('purchasePriceToday'))}`,
+      `Years to purchase: ${value('years')}`,
+      `Down-payment percentage: ${value('downPaymentPct')}%`,
+      `Upfront costs percentage: ${value('upfrontCostPct')}%`,
+      `Expected annual savings return: ${value('returnRate')}%`,
+      `Expected purchase-price inflation: ${value('assetInflation')}%`,
+      `Annual savings step-up: ${value('stepUp')}%`,
+      `Estimated future purchase price: INR ${money(out.futurePurchasePrice)}`,
+      `Future down-payment and upfront target: INR ${money(out.futureUpfrontTarget)}`,
+      `Required monthly savings: INR ${money(out.requiredMonthly)}`,
+      `Estimated loan principal: INR ${money(out.loanPrincipal)}`,
+      `Estimated monthly EMI: ${out.emi == null ? 'not provided' : `INR ${money(out.emi)}`}`,
+    ].join('\n');
+  }
+
   const alertEl = $('goalAlert');
   alertEl.hidden = !out.alreadyMet;
   alertEl.textContent = out.alreadyMet
@@ -155,6 +206,13 @@ function renderGoal(out) {
     $('methodNote').textContent = 'Assumes the purchase price grows with inflation and savings compound monthly. EMI is estimated using a standard reducing-balance loan formula. Estimates are not financial advice.';
   }
 }
+
+$('aiExplainButton').addEventListener('click', () => requestAiAssist({
+  task: 'explain_calculator',
+  content: goalAiContent,
+  buttonEl: $('aiExplainButton'),
+  outputEl: $('aiOutput'),
+}));
 
 function renderBreakdown(existing, target, principal, gains) {
   const progress = target > 0 ? Math.min(100, Math.max(0, existing / target * 100)) : 100;

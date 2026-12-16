@@ -4,6 +4,8 @@ const debtPanels = [...document.querySelectorAll('[data-debt-panel]')];
 let loanOutput = null;
 let schedulePeriod = 'monthly';
 let payoffOutput = null;
+let loanAiContent = '';
+let payoffAiContent = '';
 
 function setDebtMode(mode) {
   debtTabs.forEach(tab => {
@@ -91,6 +93,21 @@ $('loanForm').addEventListener('submit', async event => {
   try {
     const output = await postJson('/api/debt/loan', data);
     loanOutput = output;
+    resetAiAssist($('loanAiOutput'), $('loanAiInsight'));
+    loanAiContent = [
+      'Calculator: Loan and EMI',
+      `Loan principal: ${debtCurrency(Number(data.principal))}`,
+      `Annual interest rate: ${data.annualRate}%`,
+      `Loan tenure: ${data.tenure} ${data.tenureUnit}`,
+      `Extra monthly prepayment: ${debtCurrency(Number(data.extraMonthly))}`,
+      `One-time prepayment: ${debtCurrency(Number(data.lumpSumAmount))}`,
+      `One-time prepayment month: ${data.lumpSumMonth || 'not set'}`,
+      `Estimated monthly EMI: ${debtCurrency(output.emi)}`,
+      `Estimated total interest: ${debtCurrency(output.totalInterest)}`,
+      `Estimated total paid: ${debtCurrency(output.totalPaid)}`,
+      `Interest saved with prepayments: ${debtCurrency(output.interestSaved)}`,
+      `Months saved with prepayments: ${output.monthsSaved}`,
+    ].join('\n');
     renderLoan(output);
     showResult('loanResult');
   } catch (error) {
@@ -115,6 +132,29 @@ $('payoffBtn').addEventListener('click', async () => {
       extraMonthlyBudget: $('extraDebtBudget').value,
     });
     payoffOutput = output;
+    resetAiAssist($('payoffAiOutput'), $('payoffAiInsight'));
+    const totalDebt = debts.reduce((sum, debt) => sum + Number(debt.balance), 0);
+    const totalMinimumPayments = debts.reduce((sum, debt) => sum + Number(debt.minimum), 0);
+    const weightedAverageApr = totalDebt > 0
+      ? debts.reduce((sum, debt) => sum + Number(debt.balance) * Number(debt.apr), 0) / totalDebt
+      : 0;
+    const scenarioSummary = (name, scenario) => [
+      `${name} payoff months: ${scenario.monthsToPayoff == null ? 'beyond the 600-month simulation' : scenario.monthsToPayoff}`,
+      `${name} estimated interest: ${debtCurrency(scenario.totalInterest)}`,
+    ];
+    payoffAiContent = [
+      'Calculator: Debt payoff strategy comparison',
+      `Number of debts: ${debts.length}`,
+      `Total starting debt: ${debtCurrency(totalDebt)}`,
+      `Total monthly minimum payments: ${debtCurrency(totalMinimumPayments)}`,
+      `Balance-weighted average APR: ${weightedAverageApr.toFixed(2)}%`,
+      `Extra monthly budget: ${debtCurrency(Number($('extraDebtBudget').value))}`,
+      `Recommended strategy: ${output.recommendation}`,
+      ...scenarioSummary('Snowball', output.snowball),
+      ...scenarioSummary('Avalanche', output.avalanche),
+      ...scenarioSummary('Minimum payment', output.baseline),
+      `Estimated interest difference between accelerated strategies: ${debtCurrency(output.interestSaved)}`,
+    ].join('\n');
     renderPayoff(output, debts.map(debt => debt.name));
     showResult('payoffResult');
   } catch (error) {
@@ -123,6 +163,20 @@ $('payoffBtn').addEventListener('click', async () => {
     setLoading(button, false);
   }
 });
+
+$('loanAiExplainButton').addEventListener('click', () => requestAiAssist({
+  task: 'explain_calculator',
+  content: loanAiContent,
+  buttonEl: $('loanAiExplainButton'),
+  outputEl: $('loanAiOutput'),
+}));
+
+$('payoffAiExplainButton').addEventListener('click', () => requestAiAssist({
+  task: 'explain_calculator',
+  content: payoffAiContent,
+  buttonEl: $('payoffAiExplainButton'),
+  outputEl: $('payoffAiOutput'),
+}));
 
 async function postJson(url, payload) {
   const [response] = await Promise.all([

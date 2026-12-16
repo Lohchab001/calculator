@@ -1,4 +1,5 @@
 let gratuityOutput = null;
+let gratuityAiContent = '';
 const gratuityCurrency = value => '₹' + money(value);
 
 document.querySelectorAll('[data-sync]').forEach(slider => {
@@ -13,6 +14,19 @@ setupCalculator({
   required: ['monthlySalary', 'yearsOfService'],
   render(out) {
     gratuityOutput = out;
+    resetAiAssist($('aiOutput'), $('aiInsight'));
+    gratuityAiContent = [
+      'Calculator: Indian gratuity estimate',
+      `Monthly Basic Pay plus DA: ${gratuityCurrency(out.monthlySalary)}`,
+      `Years of continuous service: ${out.yearsOfService}`,
+      `Employer coverage: ${out.coverage === 'covered' ? 'covered under the Payment of Gratuity Act' : 'not covered under the Payment of Gratuity Act'}`,
+      `Annual salary increment used in the projection: ${out.annualIncrement}%`,
+      `Effective years counted: ${out.yearsCounted}`,
+      `Estimated gratuity payable: ${gratuityCurrency(out.gratuity)}`,
+      `General five-year service threshold reached: ${out.eligible ? 'yes' : 'no'}`,
+      `Illustrative tax-exempt portion: ${gratuityCurrency(out.taxExemptPortion)}`,
+      `Potentially taxable excess: ${gratuityCurrency(out.potentiallyTaxableExcess)}`,
+    ].join('\n');
     $('gratuity').textContent = gratuityCurrency(out.gratuity);
     $('yearsCounted').textContent = `${out.yearsCounted} ${out.yearsCounted === 1 ? 'year' : 'years'}`;
     $('salaryBase').textContent = gratuityCurrency(out.monthlySalary);
@@ -39,6 +53,13 @@ setupCalculator({
     drawGratuityChart(out.schedule);
   },
 });
+
+$('aiExplainButton').addEventListener('click', () => requestAiAssist({
+  task: 'explain_calculator',
+  content: gratuityAiContent,
+  buttonEl: $('aiExplainButton'),
+  outputEl: $('aiOutput'),
+}));
 
 $('gratuityCsv').addEventListener('click', () => {
   if (!gratuityOutput) return;

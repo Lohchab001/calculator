@@ -58,10 +58,19 @@
         </table>
       </div>
       <p class="note">Assumes expenses rise with inflation, withdrawals at the start of each year, and the corpus earns the expected return. Estimate only, not financial advice.</p>
+      <div class="ai-assist">
+        <button type="button" class="ai-assist-button" id="aiExplainButton"><span aria-hidden="true">✦</span><span data-ai-label>Explain Results in Plain English</span></button>
+        <details class="ai-insight" id="aiInsight">
+          <summary>AI Insight</summary>
+          <p class="ai-disclaimer">AI explanation summarizes your calculated numbers for clarity; figures remain illustrative estimates.</p>
+          <div class="ai-output" id="aiOutput" aria-live="polite" hidden></div>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="developer-credit"><span>Developed by <strong>Sartaj Lohchab</strong></span><a href="https://www.linkedin.com/in/sartaj-lohchab-29363b208" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></footer>
   <script src="common.js"></script>
+  <script src="js/ai-helper.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

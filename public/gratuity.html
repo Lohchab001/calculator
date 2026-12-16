@@ -68,10 +68,19 @@
       <h2>Calculation summary</h2>
       <div id="steps"></div>
       <p class="note">Covered: monthly Basic + DA × 15/26 × years counted; a service fraction greater than 6 months rounds up. Not covered: monthly Basic + DA × 15/30 × completed full years. General eligibility is 5 years of continuous service, with exceptions including death or disablement. The ₹20,00,000 tax-exemption ceiling is illustrative and subject to applicable tax rules.</p>
+      <div class="ai-assist">
+        <button type="button" class="ai-assist-button" id="aiExplainButton"><span aria-hidden="true">✦</span><span data-ai-label>Explain Results in Plain English</span></button>
+        <details class="ai-insight" id="aiInsight">
+          <summary>AI Insight</summary>
+          <p class="ai-disclaimer">AI explanation summarizes your calculated numbers for clarity; figures remain illustrative estimates.</p>
+          <div class="ai-output" id="aiOutput" aria-live="polite" hidden></div>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="developer-credit"><span>Developed by <strong>Sartaj Lohchab</strong></span><a href="https://www.linkedin.com/in/sartaj-lochab-29363b208" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></footer>
   <script src="common.js"></script>
+  <script src="js/ai-helper.js"></script>
   <script src="gratuity-app.js"></script>
 </body>
 </html>

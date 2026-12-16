@@ -53,6 +53,14 @@
         </div>
         <div class="table-wrap"><table id="loanSchedule"><thead><tr></tr></thead><tbody></tbody></table></div>
         <p class="note">Assumes a fixed interest rate, monthly compounding, and end-of-month payments. Extra repayments are applied after the scheduled EMI. Estimate only, not financial advice.</p>
+        <div class="ai-assist">
+          <button type="button" class="ai-assist-button" id="loanAiExplainButton"><span aria-hidden="true">✦</span><span data-ai-label>Explain Results in Plain English</span></button>
+          <details class="ai-insight" id="loanAiInsight">
+            <summary>AI Insight</summary>
+            <p class="ai-disclaimer">AI explanation summarizes your calculated numbers for clarity; figures remain illustrative estimates.</p>
+            <div class="ai-output" id="loanAiOutput" aria-live="polite" hidden></div>
+          </details>
+        </div>
       </section>
     </section>
 
@@ -77,11 +85,20 @@
         <div class="schedule-controls"><span class="note">Balances shown after each month's payments.</span><button type="button" id="payoffCsv" class="export-button">Download CSV</button></div>
         <div class="table-wrap"><table id="payoffSchedule"><thead><tr></tr></thead><tbody></tbody></table></div>
         <p class="note">Interest accrues monthly before payments. Minimum-only pays each debt's minimum without reallocating cleared payments; Snowball and Avalanche roll freed-up minimums and the extra budget to the priority debt. Simulations cap at 600 months. Estimates are not financial advice.</p>
+        <div class="ai-assist">
+          <button type="button" class="ai-assist-button" id="payoffAiExplainButton"><span aria-hidden="true">✦</span><span data-ai-label>Explain Results in Plain English</span></button>
+          <details class="ai-insight" id="payoffAiInsight">
+            <summary>AI Insight</summary>
+            <p class="ai-disclaimer">AI explanation summarizes your calculated numbers for clarity; figures remain illustrative estimates.</p>
+            <div class="ai-output" id="payoffAiOutput" aria-live="polite" hidden></div>
+          </details>
+        </div>
       </section>
     </section>
   </main>
   <footer class="developer-credit"><span>Developed by <strong>Sartaj Lohchab</strong></span><a href="https://www.linkedin.com/in/sartaj-lohchab-29363b208" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></footer>
   <script src="common.js"></script>
+  <script src="js/ai-helper.js"></script>
   <script src="debt-app.js"></script>
 </body>
 </html>
