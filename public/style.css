@@ -279,6 +279,21 @@ details.step, details.step > * { opacity: 1; }
 .snowball-dot { background: #2563eb; }
 .avalanche-dot { background: #7c3aed; }
 .baseline-dot { background: #10b981; }
+.gratuity-card { max-width: 1000px; }
+.coverage-options { margin: 8px 0 16px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: rgba(248, 250, 252, .85); }
+.coverage-options legend { padding: 0 5px; font-size: .9rem; font-weight: 600; }
+.coverage-option { display: flex; align-items: flex-start; gap: 9px; margin: 8px 0 0; font-weight: 500; }
+.coverage-option input { width: auto; margin: 3px 0 0; accent-color: #2563eb; }
+.gratuity-kpis { margin: 18px 0; }
+.eligibility-badge { display: inline-block; margin-top: 16px; padding: 8px 12px; border-radius: 999px; font-size: .84rem; font-weight: 700; }
+.eligibility-badge.eligible { color: #065f46; background: #d1fae5; }
+.eligibility-badge.not-eligible { color: #92400e; background: #fef3c7; }
+.tax-comparison { margin: 16px 0; }
+.tax-bar { display: flex; height: 14px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
+.tax-bar span { transition: width .4s ease; }
+.tax-bar span:first-child { background: #10b981; }
+.tax-bar span:last-child { background: #f59e0b; }
+.tax-comparison .note { margin-bottom: 0; }
 @media (max-width: 700px) {
   .debt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .debt-row .remove-debt { justify-self: start; }
