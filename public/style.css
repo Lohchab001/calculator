@@ -173,7 +173,7 @@ details.step, details.step > * { opacity: 1; }
 .developer-credit a:hover { color: #1e40af; text-decoration: underline; }
 
 /* ---------- Calculator dashboard ---------- */
-.dashboard-page { color: #e2e8f0; background: radial-gradient(ellipse at 50% -20%, #263c77 0, #111b39 42%, #080d1b 100%); background-size: auto; animation: none; }
+.dashboard-page { color: #e2e8f0; background: radial-gradient(ellipse at 50% -20%, #263c77 0, #111b39 42%, #080d1b 100%); background-size: auto; animation: none; padding-bottom: 88px; }
 .dashboard-page .bg span { opacity: .25; filter: blur(80px); }
 .dashboard-page .bg span:nth-child(1) { background: #6366f1; }
 .dashboard-page .bg span:nth-child(2) { background: #14b8a6; }
@@ -221,6 +221,7 @@ details.step, details.step > * { opacity: 1; }
 .developer-credit strong { color: #cbd5e1; }
 .developer-credit a { color: #93c5fd; }
 .developer-credit a:hover { color: #bfdbfe; }
+.dashboard-page .developer-credit { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; min-height: 54px; margin: 0; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(148, 163, 184, .18); background: rgba(8, 13, 27, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 @media (max-width: 900px) {
   .dashboard-card { padding-right: 22px; padding-left: 22px; }
   .calculator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
