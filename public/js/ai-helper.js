@@ -4,6 +4,48 @@ const AI_LOADING_MESSAGES = {
   clean_text: 'Cleaning and formatting text...',
 };
 
+function shouldOmitCalculatorLine(line) {
+  const separator = line.indexOf(':');
+  if (separator < 0) return false;
+
+  const value = line.slice(separator + 1).trim();
+  if (!value || /^(?:not set|not provided|not applicable|none|n\/a|—|-)$/.test(value.toLowerCase())) {
+    return true;
+  }
+
+  const numericValue = value
+    .replace(/^(?:INR\s*|₹\s*)/i, '')
+    .replace(/,/g, '')
+    .trim();
+  return /^[-+]?0(?:\.0+)?(?:\s*(?:%|x|years?|months?))?$/i.test(numericValue);
+}
+
+function formatCompactInr(content) {
+  return content.replace(/(?:\bINR\s*|₹\s*)(-?\d[\d,]*(?:\.\d+)?)/gi, (match, rawAmount) => {
+    const amount = Number(rawAmount.replace(/,/g, ''));
+    if (!Number.isFinite(amount)) return match;
+
+    const exactAmount = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(amount);
+    const absoluteAmount = Math.abs(amount);
+    if (absoluteAmount < 100000) return `₹${exactAmount}`;
+
+    const unit = absoluteAmount >= 10000000 ? 'Cr' : 'L';
+    const divisor = unit === 'Cr' ? 10000000 : 100000;
+    const compactAmount = (absoluteAmount / divisor).toFixed(2).replace(/\.?0+$/, '');
+    return `${amount < 0 ? '-' : ''}₹${compactAmount}${unit} (₹${exactAmount})`;
+  });
+}
+
+function compactCalculatorContent(content) {
+  if (typeof content !== 'string') return content;
+  return content
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !shouldOmitCalculatorLine(line))
+    .map(formatCompactInr)
+    .join(' | ');
+}
+
 function escapeAiHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     '&': '&amp;',
@@ -64,6 +106,9 @@ async function requestAiAssist({ task, content, buttonEl, outputEl }) {
   const originalLabel = labelEl ? labelEl.textContent : buttonEl.textContent;
   const details = outputEl.closest('details');
   const loadingLabel = AI_LOADING_MESSAGES[task] || 'Working on your request...';
+  const requestContent = task === 'explain_calculator'
+    ? compactCalculatorContent(content)
+    : content;
 
   buttonEl.disabled = true;
   buttonEl.classList.add('loading');
@@ -76,7 +121,7 @@ async function requestAiAssist({ task, content, buttonEl, outputEl }) {
     const response = await fetch('/api/ai/assist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ task, content }),
+      body: JSON.stringify({ task, content: requestContent }),
     });
     let payload = {};
     try {
