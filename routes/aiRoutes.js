@@ -3,13 +3,17 @@ const rateLimit = require('express-rate-limit');
 const { GoogleGenAI } = require('@google/genai');
 
 const router = express.Router();
-const ai = new GoogleGenAI({
-  httpOptions: {
-    timeout: 15000,
-    retryOptions: { attempts: 1 },
-  },
-});
-const modelName = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+const ai = apiKey
+  ? new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        timeout: 15000,
+        retryOptions: { attempts: 1 },
+      },
+    })
+  : null;
+const modelName = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
 const fallbackModels = ['gemini-3.1-flash-lite'];
 const retryableApiStatuses = new Set([404, 429, 500, 502, 503, 504]);
 
@@ -52,13 +56,14 @@ async function generateContent(task, content) {
 
   for (let index = 0; index < models.length; index++) {
     try {
-      return await ai.models.generateContent({
+      return await ai.interactions.create({
         model: models[index],
-        contents: content,
-        config: {
-          systemInstruction: SYSTEM_PROMPTS[task],
+        input: content,
+        system_instruction: SYSTEM_PROMPTS[task],
+        generation_config: {
           temperature: 0.4,
         },
+        store: false,
       });
     } catch (error) {
       const status = getApiStatus(error);
@@ -86,9 +91,14 @@ router.post('/assist', aiLimiter, async (req, res) => {
       return res.status(400).json({ error: 'Input is too long. Please limit to 12,000 characters.' });
     }
 
+    if (!ai) {
+      console.error('AI route is not configured: set GEMINI_API_KEY or GOOGLE_API_KEY.');
+      return res.status(503).json({ error: 'AI helper is not configured.' });
+    }
+
     const response = await generateContent(task, cleanContent);
 
-    return res.json({ result: response.text || 'No response generated.' });
+    return res.json({ result: response.output_text || 'No response generated.' });
   } catch (err) {
     console.error('AI route error:', err.message);
     return res.status(500).json({ error: 'Unable to process AI request right now.' });
