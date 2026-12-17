@@ -84,12 +84,38 @@ async function createInteraction(model, task, content) {
   }
 }
 
+function getInteractionText(response) {
+  if (typeof response.output_text === 'string' && response.output_text.trim()) {
+    return response.output_text.trim();
+  }
+
+  const outputBlocks = Array.isArray(response.outputs) && response.outputs.length
+    ? response.outputs
+    : (response.steps || [])
+      .filter(step => step && step.type === 'model_output')
+      .flatMap(step => Array.isArray(step.content) ? step.content : []);
+
+  return outputBlocks
+    .filter(block => block && block.type === 'text' && typeof block.text === 'string')
+    .map(block => block.text)
+    .join('')
+    .trim();
+}
+
 async function generateContent(task, content) {
   const models = [...new Set([modelName, ...fallbackModels])];
 
   for (let index = 0; index < models.length; index++) {
     try {
-      return await createInteraction(models[index], task, content);
+      const response = await createInteraction(models[index], task, content);
+      const result = getInteractionText(response);
+      if (result) return result;
+
+      const nextModel = models[index + 1];
+      if (!nextModel) {
+        throw new Error(`AI model ${models[index]} returned no text (interaction status: ${response.status || 'unknown'}).`);
+      }
+      console.warn(`AI model ${models[index]} returned no text; retrying with ${nextModel}.`);
     } catch (error) {
       const status = getApiStatus(error);
       const nextModel = models[index + 1];
@@ -121,9 +147,9 @@ router.post('/assist', aiLimiter, async (req, res) => {
       return res.status(503).json({ error: 'AI helper is not configured.' });
     }
 
-    const response = await generateContent(task, cleanContent);
+    const result = await generateContent(task, cleanContent);
 
-    return res.json({ result: response.output_text || 'No response generated.' });
+    return res.json({ result });
   } catch (err) {
     console.error('AI route error:', err.message);
     return res.status(500).json({ error: 'Unable to process AI request right now.' });
